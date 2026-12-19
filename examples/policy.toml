@@ -1,0 +1,12 @@
+[limits]
+max_rows = 50
+timeout_seconds = 5
+mask_pii = true
+
+# A table that is not listed does not exist for the agent.
+[tables.clientes]
+description = "Um registro por cliente"
+hidden = ["cpf", "senha_hash"]
+
+[tables.pedidos]
+description = "Pedidos, com valor em centavos"
