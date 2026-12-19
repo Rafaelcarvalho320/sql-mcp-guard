@@ -109,6 +109,7 @@ Para PostgreSQL, tire o `--sqlite` e defina `SQL_MCP_GUARD_DSN` no ambiente. A s
 ## Limitações
 
 - A máscara reconhece formatos, não significado: **nomes e endereços não são mascarados**. Para esses, use `hidden`.
+- **CNPJ com letras**, emitido desde julho de 2026, ainda não é reconhecido pela máscara. Use `hidden` nessa coluna.
 - A máscara atua na célula. Uma consulta pode fatiar o texto com `substr` e escapar dela. Se a coluna tem dado pessoal, esconda a coluna.
 - Agregações sobre poucas linhas ainda podem identificar alguém. Não há privacidade diferencial aqui.
 - Consultas recursivas e tabelas fora do esquema `public` são recusadas.
