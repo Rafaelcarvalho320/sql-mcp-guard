@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from dataclasses import replace
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -29,6 +30,12 @@ def test_cpf_stored_as_an_integer_is_masked(tmp_path: Path) -> None:
     policy = parse({"tables": {"t": {}}})
     result = Service(SQLite(path, policy), policy).query("SELECT doc, n FROM t")
     assert result.rows == [["[cpf]", 7]]
+
+
+def test_cpf_in_a_numeric_column_is_masked(service: Service) -> None:
+    # PostgreSQL gives NUMERIC back as Decimal, which also drops the first zero.
+    assert service._clean(Decimal("1234567890")) == ("[cpf]", True)
+    assert service._clean(Decimal("19.90")) == ("19.90", False)
 
 
 def test_truncation_is_reported(database: SQLite, policy: Policy) -> None:

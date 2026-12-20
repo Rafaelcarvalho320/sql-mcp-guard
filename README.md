@@ -103,7 +103,7 @@ Para PostgreSQL, tire o `--sqlite` e defina `SQL_MCP_GUARD_DSN` no ambiente. A s
 - **Funções são uma lista de permitidas.** Uma lista de proibidas estaria desatualizada na próxima versão do banco.
 - **A recusa não confirma nada.** Coluna oculta e coluna inexistente recebem a mesma mensagem.
 - **O log não guarda valores.** `WHERE nome = 'Ana'` é registrado como `WHERE nome = ?`. SQL que não pode ser analisado não é registrado, porque não dá para limpá-lo.
-- **CPF em coluna inteira perde o zero à esquerda**, comum em bancos legados. Números são completados com zeros antes da verificação do dígito.
+- **CPF em coluna inteira ou NUMERIC perde o zero à esquerda**, comum em bancos legados. Números são completados com zeros antes da verificação do dígito.
 - **Erro de digitação na política é erro.** `hiden = ["cpf"]` derruba o servidor em vez de expor a coluna em silêncio.
 
 ## Limitações

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 from pii_mask import Style, mask
@@ -81,9 +82,9 @@ class Service:
         text = str(value)
         if self._policy.mask_pii:
             probes = [text]
-            if isinstance(value, int) and len(text) >= 9:
-                # Legacy databases keep CPF in integer columns, which drop the
-                # leading zeros that the check digits depend on.
+            if isinstance(value, (int, Decimal)) and text.isdigit() and len(text) >= 9:
+                # Legacy databases keep CPF in integer or NUMERIC columns, which
+                # drop the leading zeros that the check digits depend on.
                 probes = [text.zfill(11), text.zfill(14), text]
             for probe in probes:
                 masked, vault = mask(probe, style=Style.LABEL)
